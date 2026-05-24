@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" rx="24" fill="#000" />
+  <path fill="#fff" d="M20 90L60 20L100 90H80L60 46L40 90H20Z" />
+  <path fill="#fff" d="M26 90H40L60 46L80 90H94L60 33L26 90Z" opacity="0.3" />
+  <text x="50%" y="108" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="16" font-weight="700">Next</text>
+</svg>

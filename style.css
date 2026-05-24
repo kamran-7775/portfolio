@@ -77,31 +77,92 @@ canvas {
 
 #about_section{
   margin-top: 10px !important;
-}  
+}
+
+#about_section,
+#experience_section,
+#project_section,
+#contact_section {
+  scroll-margin-top: 100px;
+}
 
 .tech-image-wrapper {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 75px;
+  flex-direction: column;
+  min-height: 120px;
   border-radius: 0.3rem;
-  padding: 10px;
+  padding: 12px;
   background-color: #bbe0eb0d;
   box-shadow: 0px 3px 7px #0000000d;
   -webkit-box-shadow: 0px 3px 7px #0000000d;
   -moz-box-shadow: 0px 3px 7px #0000000d;
+  text-align: center;
 }
 
 .tech-image-wrapper img.image-fluid {
-  width: 70px;
+  width: 60px;
   height: 60px;
   object-fit: contain;
+  margin-bottom: 0.5rem;
+}
+
+.tech-image-wrapper p {
+  margin: 0;
 }
 
 .project-tech-image-wrapper img.image-fluid {
   width: 30px;
   height: 30px;
   object-fit: contain;
+}
+
+.project-tech-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 5px 5px 0;
+}
+
+.project_card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 18rem;
+  max-width: 100%;
+  min-height: 520px;
+  margin: 15px;
+}
+
+.project_card .card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+.project_card .card-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex: 1;
+  padding: 1rem;
+}
+
+.project_card .card-title,
+.project_card .card-text {
+  text-align: left;
+  width: 100%;
+}
+
+.project_card .card-text {
+  flex: 1;
+  margin-bottom: 1rem;
+}
+
+.project_card .card-body .d-flex.flex-wrap {
+  width: 100%;
+  justify-content: flex-start;
 }
 
 .project-tech-image-wrapper img.image-fluid {
@@ -154,7 +215,8 @@ canvas {
     height: 25px;
   }
   .project_card {
-    width: 20rem;
+    width: 100%;
+    max-width: 20rem;
   }
   .contact_icon_wrapper {
     margin: 8px 20px 0px 20px;
