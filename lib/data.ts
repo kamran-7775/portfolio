@@ -22,21 +22,32 @@ export type Skill = {
   color: string;
   /** Short descriptor shown on the card */
   note: string;
+  /** Daily-driver tech: sits on the inner ring of the orbit */
+  core?: boolean;
 };
 
 export const skills: Skill[] = [
-  { name: "React JS", icon: "/assets/skills/react.svg", group: "Frontend", color: "#61DAFB", note: "UI library" },
-  { name: "Next.js", icon: "/assets/skills/nextjs.svg", group: "Frontend", color: "#111111", note: "React framework" },
-  { name: "TypeScript", icon: "/assets/skills/typescript.svg", group: "Frontend", color: "#3178C6", note: "Typed JavaScript" },
+  { name: "React JS", icon: "/assets/skills/react.svg", group: "Frontend", color: "#61DAFB", note: "UI library", core: true },
+  { name: "Next.js", icon: "/assets/skills/nextjs.svg", group: "Frontend", color: "#111111", note: "React framework", core: true },
+  { name: "Vue.js", icon: "/assets/skills/vue.svg", group: "Frontend", color: "#42B883", note: "Progressive framework" },
+  { name: "Angular", icon: "/assets/skills/angular.svg", group: "Frontend", color: "#DD0031", note: "Enterprise framework" },
+  { name: "TypeScript", icon: "/assets/skills/typescript.svg", group: "Frontend", color: "#3178C6", note: "Typed JavaScript", core: true },
   { name: "JavaScript", icon: "/assets/skills/javascript.svg", group: "Frontend", color: "#F7DF1E", note: "Language of the web" },
+  { name: "Redux Toolkit", icon: "/assets/skills/redux.svg", group: "Frontend", color: "#764ABC", note: "State management" },
   { name: "Tailwind CSS", icon: "/assets/skills/tailwindcss.svg", group: "Frontend", color: "#38BDF8", note: "Utility-first CSS" },
+  { name: "Material UI", icon: "/assets/skills/materialui.svg", group: "Frontend", color: "#007FFF", note: "Component library" },
   { name: "Bootstrap", icon: "/assets/skills/bootstrap.svg", group: "Frontend", color: "#7952B3", note: "CSS framework" },
   { name: "HTML5", icon: "/assets/skills/html5.svg", group: "Frontend", color: "#E34F26", note: "Markup" },
   { name: "CSS3", icon: "/assets/skills/css3.svg", group: "Frontend", color: "#1572B6", note: "Styling" },
-  { name: "Nest.js", icon: "/assets/skills/nestjs.svg", group: "Backend", color: "#E0234E", note: "Node.js framework" },
-  { name: "MongoDB", icon: "/assets/skills/mongodb.svg", group: "Backend", color: "#47A248", note: "NoSQL database" },
+  { name: "Express.js", icon: "/assets/skills/express.svg", group: "Backend", color: "#111111", note: "Node.js server", core: true },
+  { name: "Nest.js", icon: "/assets/skills/nestjs.svg", group: "Backend", color: "#E0234E", note: "Node.js framework", core: true },
+  { name: "MongoDB", icon: "/assets/skills/mongodb.svg", group: "Backend", color: "#47A248", note: "NoSQL database", core: true },
   { name: "PostgreSQL", icon: "/assets/skills/postgresql.svg", group: "Backend", color: "#4169E1", note: "SQL database" },
+  { name: "MySQL", icon: "/assets/skills/mysql.svg", group: "Backend", color: "#4479A1", note: "SQL database" },
+  { name: "Supabase", icon: "/assets/skills/supabase.svg", group: "Backend", color: "#3ECF8E", note: "Postgres backend" },
+  { name: "Firebase", icon: "/assets/skills/firebase.svg", group: "Backend", color: "#FFCA28", note: "Auth & realtime DB" },
   { name: "GitHub", icon: "/assets/skills/github.svg", group: "Tools", color: "#181717", note: "Version control" },
+  { name: "Figma", icon: "/assets/skills/figma.svg", group: "Tools", color: "#A259FF", note: "Design hand-off" },
 ];
 
 export type Experience = {
@@ -185,14 +196,14 @@ export const services: Service[] = [
     description:
       "Pixel-perfect, responsive interfaces with React and Next.js — fast, accessible and built from reusable components.",
     icon: "frontend",
-    items: ["React", "Next.js", "Tailwind CSS", "Material UI", "Redux Toolkit"],
+    items: ["React", "Next.js", "Vue.js", "Angular", "Tailwind CSS", "Material UI", "Redux Toolkit"],
   },
   {
     title: "Backend & APIs",
     description:
       "Secure, scalable REST APIs with Node.js and NestJS — authentication, business logic and well-modelled databases.",
     icon: "backend",
-    items: ["Node.js", "NestJS", "REST APIs", "Auth / JWT", "MongoDB", "PostgreSQL"],
+    items: ["Node.js", "Express.js", "NestJS", "REST APIs", "Auth / JWT", "MongoDB", "PostgreSQL", "MySQL", "Supabase"],
   },
   {
     title: "Full-Stack Web Apps",

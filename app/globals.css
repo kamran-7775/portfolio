@@ -30,6 +30,10 @@
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-rev: marquee 32s linear infinite reverse;
   --animate-spin-slow: spin 18s linear infinite;
+  --animate-orbit: spin 36s linear infinite;
+  --animate-orbit-rev: spin 36s linear infinite reverse;
+  --animate-orbit-slow: spin 60s linear infinite reverse;
+  --animate-orbit-slow-rev: spin 60s linear infinite;
   --animate-blink: blink 1.4s steps(2, start) infinite;
 
   @keyframes marquee {

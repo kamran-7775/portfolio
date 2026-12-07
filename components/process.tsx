@@ -25,8 +25,8 @@ function CodeCard() {
           <P>name</P>: <S>{`"${profile.name}"`}</S>,{"\n  "}
           <P>role</P>: <S>{`"${profile.role}"`}</S>,{"\n  "}
           <P>location</P>: <S>{`"${profile.location}"`}</S>,{"\n  "}
-          <P>frontend</P>: [<S>&quot;React&quot;</S>, <S>&quot;Next.js&quot;</S>, <S>&quot;TypeScript&quot;</S>],{"\n  "}
-          <P>backend</P>: [<S>&quot;Node.js&quot;</S>, <S>&quot;NestJS&quot;</S>, <S>&quot;REST APIs&quot;</S>],{"\n  "}
+          <P>frontend</P>: [<S>&quot;React&quot;</S>, <S>&quot;Next.js&quot;</S>, <S>&quot;Vue&quot;</S>, <S>&quot;Angular&quot;</S>],{"\n  "}
+          <P>backend</P>: [<S>&quot;Node.js&quot;</S>, <S>&quot;Express&quot;</S>, <S>&quot;NestJS&quot;</S>],{"\n  "}
           <P>database</P>: [<S>&quot;MongoDB&quot;</S>, <S>&quot;PostgreSQL&quot;</S>],{"\n  "}
           <P>styling</P>: [<S>&quot;Tailwind CSS&quot;</S>, <S>&quot;Material UI&quot;</S>],{"\n  "}
           <P>available</P>: <K>true</K>,{"\n"}

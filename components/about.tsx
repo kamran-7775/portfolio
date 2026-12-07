@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import { Reveal } from "./reveal";
 import { SectionLabel } from "./section-label";
 import { ExperienceStat } from "./live-time";
-import { SkillsGrid } from "./skills-grid";
+import { SkillsBento } from "./skills-bento";
 
 export function About({ now }: { now: string }) {
   const stats: { key: string; value: ReactNode; label: ReactNode }[] = [
@@ -83,7 +83,7 @@ export function Skills() {
   return (
     <section id="skills" className="px-5 pt-24 sm:px-8 sm:pt-32">
       <SectionLabel index="03" title="Stack" note="Tools and technologies I use every day" />
-      <SkillsGrid />
+      <SkillsBento />
     </section>
   );
 }
