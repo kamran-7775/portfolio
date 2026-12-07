@@ -100,6 +100,11 @@ details > summary::-webkit-details-marker { display: none; }
   }
 }
 
+/* Hero: staggered fade-up on first paint */
+.hero-in {
+  animation: reveal-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 /* Header scroll progress bar */
 @keyframes grow-x {
   from { transform: scaleX(0); }
@@ -114,7 +119,7 @@ details > summary::-webkit-details-marker { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { animation: none !important; }
+  .reveal, .hero-in { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
