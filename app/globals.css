@@ -59,6 +59,16 @@
   @keyframes blink {
     to { visibility: hidden; }
   }
+  --animate-ping-soft: ping-soft 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-breathe: breathe 6s ease-in-out infinite;
+  @keyframes ping-soft {
+    from { transform: scale(1); opacity: 0.55; }
+    to { transform: scale(1.9); opacity: 0; }
+  }
+  @keyframes breathe {
+    0%, 100% { opacity: 0.18; scale: 0.9; }
+    50% { opacity: 0.35; scale: 1.1; }
+  }
 }
 
 html {
@@ -96,8 +106,50 @@ body::before {
   background-repeat: no-repeat;
   transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
 }
-.link-underline:hover {
+.link-underline:hover,
+[aria-current] .link-underline {
   background-size: 100% 2px;
+}
+
+/* Clear keyboard focus, in the brand colour */
+:focus-visible {
+  outline: 2px solid var(--color-flame);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Experience: <details> opens and closes smoothly where supported */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    height: 0;
+    overflow: clip;
+    opacity: 0;
+    transition: height 0.5s cubic-bezier(0.76, 0, 0.24, 1), opacity 0.4s ease, content-visibility 0.5s allow-discrete;
+  }
+  details[open]::details-content {
+    height: auto;
+    opacity: 1;
+  }
+}
+
+/* Section headings: the rule under each title draws itself in on scroll */
+@supports (animation-timeline: view()) {
+  .rule-draw {
+    animation: grow-x linear both;
+    animation-timeline: view();
+    animation-range: entry 10% cover 35%;
+  }
+  /* Big contact headline: each line rises out of a mask */
+  .line-rise {
+    animation: line-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% cover 30%;
+  }
+}
+@keyframes line-rise {
+  from { transform: translateY(105%); }
+  to { transform: none; }
 }
 
 details > summary { list-style: none; }
@@ -116,6 +168,42 @@ details > summary::-webkit-details-marker { display: none; }
   }
 }
 
+/* Skills: chips and orbit logos pop in, staggered, as they scroll into view */
+@keyframes chip-in {
+  from { opacity: 0; transform: translateY(18px) scale(0.94); filter: blur(4px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes pop-in {
+  from { opacity: 0; scale: 0; }
+  70% { scale: 1.15; }
+  to { opacity: 1; scale: 1; }
+}
+@supports (animation-timeline: view()) {
+  .chip-in {
+    animation: chip-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(var(--i, 0) * 6%) entry calc(45% + var(--i, 0) * 6%);
+  }
+  .pop-in {
+    animation: pop-in linear both;
+    animation-timeline: view();
+    animation-range: entry calc(10% + var(--i, 0) * 5%) entry calc(50% + var(--i, 0) * 5%);
+  }
+}
+
+/* Comet trail that rides each orbit ring */
+.orbit-trail {
+  position: absolute;
+  inset: -1px;
+  border-radius: 9999px;
+  background: conic-gradient(from 0deg, transparent 0 72%, rgb(255 79 31 / 0.9));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1.5px));
+}
+.orbit-trail-rev {
+  background: conic-gradient(from 0deg, rgb(255 79 31 / 0.9), transparent 28% 100%);
+}
+
 /* Hero: staggered fade-up on first paint */
 .hero-in {
   animation: reveal-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -126,7 +214,16 @@ details > summary::-webkit-details-marker { display: none; }
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
 }
+/* Back-to-top ring: fills from 0 to 100% with page scroll */
+@keyframes ring-fill {
+  from { stroke-dashoffset: 100; }
+  to { stroke-dashoffset: 0; }
+}
 @supports (animation-timeline: scroll()) {
+  .scroll-ring {
+    animation: ring-fill linear both;
+    animation-timeline: scroll(root);
+  }
   .scroll-progress {
     animation: grow-x linear both;
     animation-timeline: scroll(root);
@@ -135,7 +232,7 @@ details > summary::-webkit-details-marker { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal, .hero-in { animation: none !important; }
+  .reveal, .hero-in, .chip-in, .pop-in, .rule-draw, .line-rise { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

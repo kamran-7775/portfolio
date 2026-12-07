@@ -2,7 +2,7 @@ export const profile = {
   name: "Kamran Ali",
   greeting: "Asslam Alikum, I'm",
   role: "Senior MERN Stack Developer",
-  photo: "/assets/profile.jpg",
+  photo: "/assets/profile-suit.jpg",
   location: "Pakistan",
   email: "kamranali8329@gmail.com",
   phone: "+923081658329",

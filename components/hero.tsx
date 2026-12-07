@@ -2,6 +2,8 @@ import Image from "next/image";
 import { ArrowDownRight, ArrowUpRight, Mail } from "lucide-react";
 import { experience, profile } from "@/lib/data";
 import { GithubIcon, LinkedinIcon } from "./icons";
+import { Magnetic } from "./magnetic";
+import { Spotlight } from "./spotlight";
 
 const current = experience.find((job) => !job.end);
 
@@ -14,7 +16,8 @@ export function Hero() {
   return (
     <section id="top" className="px-3 pt-[4.25rem] sm:px-4">
       <div className="relative isolate overflow-hidden rounded-[2rem] bg-ink text-paper sm:rounded-[2.5rem]">
-        {/* ---- Background: drifting flame light + dotted grid ---- */}
+        {/* ---- Background: drifting flame light, cursor spotlight + dotted grid ---- */}
+        <Spotlight />
         <span
           aria-hidden
           className="animate-drift absolute top-[-20%] left-[10%] -z-10 size-[30rem] rounded-full bg-flame/35 blur-[130px]"
@@ -100,6 +103,7 @@ export function Hero() {
 
           {/* Actions */}
           <div className="hero-in mt-9 flex flex-wrap items-center justify-center gap-3" style={enter(6)}>
+            <Magnetic>
             <a
               href="#work"
               className="group inline-flex h-13 items-center gap-3 rounded-full bg-flame pr-2 pl-6 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-paper"
@@ -109,6 +113,8 @@ export function Hero() {
                 <ArrowDownRight className="size-4 transition-transform duration-300 group-hover:-rotate-45" />
               </span>
             </a>
+            </Magnetic>
+            <Magnetic>
             <a
               href="#contact"
               className="group inline-flex h-13 items-center gap-2 rounded-full border border-paper/25 px-6 font-mono text-xs uppercase tracking-wider transition-colors hover:border-paper hover:bg-paper hover:text-ink"
@@ -116,6 +122,7 @@ export function Hero() {
               Let&apos;s talk
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
             </a>
+            </Magnetic>
           </div>
 
           <ul className="hero-in mt-6 flex gap-2" style={enter(7)}>

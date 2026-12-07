@@ -7,6 +7,7 @@ import { Experience } from "@/components/experience";
 import { Work } from "@/components/work";
 import { Process } from "@/components/process";
 import { Contact } from "@/components/contact";
+import { BackToTop } from "@/components/back-to-top";
 import { getNow } from "@/lib/now";
 
 export default async function Home() {
@@ -26,6 +27,7 @@ export default async function Home() {
         <Process />
       </main>
       <Contact now={now} />
+      <BackToTop />
     </>
   );
 }

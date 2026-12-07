@@ -3,6 +3,7 @@ import { navLinks, profile } from "@/lib/data";
 import { Clock } from "./clock";
 import { CopyEmail } from "./copy-email";
 import { GithubIcon, LinkedinIcon } from "./icons";
+import { Magnetic } from "./magnetic";
 
 const label = "font-mono text-[11px] uppercase tracking-wider text-paper/45";
 
@@ -39,12 +40,19 @@ export function Contact({ now }: { now: string }) {
           </div>
 
           <h2 className="mt-8 font-display text-[calc((100vw-2.5rem)/11.4)] leading-[0.92] sm:text-[min(calc((100vw-4rem)/11.4),calc((1600px-4rem)/11.4))] font-extrabold uppercase tracking-[-0.03em]">
-            Let&apos;s build
-            <br />
-            something
-            <br />
-            <em className="font-serif font-normal normal-case tracking-normal text-flame">great</em>
-            <span className="text-flame">.</span>
+            {/* Each line rises out of its own mask as it scrolls in */}
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="line-rise block">Let&apos;s build</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.06em]">
+              <span className="line-rise block" style={{ animationRange: "entry 5% cover 35%" }}>something</span>
+            </span>
+            <span className="block overflow-hidden pb-[0.12em]">
+              <span className="line-rise block" style={{ animationRange: "entry 10% cover 40%" }}>
+                <em className="font-serif font-normal normal-case tracking-normal text-flame">great</em>
+                <span className="text-flame">.</span>
+              </span>
+            </span>
           </h2>
 
           <div className="mt-12 grid grid-cols-1 items-end gap-8 lg:grid-cols-12">
@@ -53,13 +61,15 @@ export function Contact({ now }: { now: string }) {
               within a day.
             </p>
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-7 lg:justify-end">
+              <Magnetic>
               <a
                 href={`mailto:${profile.email}`}
-                className="group inline-flex h-14 items-center justify-center gap-3 rounded-full bg-flame px-7 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-paper"
+                className="group inline-flex h-14 w-full items-center justify-center gap-3 rounded-full bg-flame px-7 font-mono text-xs uppercase tracking-wider text-ink transition-colors hover:bg-paper"
               >
                 Start a project
                 <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:rotate-45" />
               </a>
+              </Magnetic>
               <CopyEmail email={profile.email} />
             </div>
           </div>

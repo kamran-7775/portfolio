@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { experienceStat, formatDuration, monthsBetween } from "@/lib/time";
+import { CountUp } from "./count-up";
 
 const noopSubscribe = () => () => {};
 /** Current month as "YYYY-MM" — a stable string, so React doesn't re-render needlessly. */
@@ -24,7 +25,7 @@ function useNow(serverNow: string) {
 /** Total years of experience, e.g. "2+" with its label. */
 export function ExperienceStat({ serverNow, part }: { serverNow: string; part: "value" | "label" }) {
   const stat = experienceStat(useNow(serverNow));
-  return <>{stat[part]}</>;
+  return part === "value" ? <CountUp value={stat.value} /> : <>{stat.label}</>;
 }
 
 /** Length of one role, e.g. "1 yr 8 mos". */

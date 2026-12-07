@@ -5,6 +5,7 @@ import { Reveal } from "./reveal";
 import { SectionLabel } from "./section-label";
 import { ExperienceStat } from "./live-time";
 import { SkillsBento } from "./skills-bento";
+import { CountUp } from "./count-up";
 
 export function About({ now }: { now: string }) {
   const stats: { key: string; value: ReactNode; label: ReactNode }[] = [
@@ -14,9 +15,9 @@ export function About({ now }: { now: string }) {
       value: <ExperienceStat serverNow={now} part="value" />,
       label: <ExperienceStat serverNow={now} part="label" />,
     },
-    { key: "companies", value: String(experience.length).padStart(2, "0"), label: "Companies" },
-    { key: "projects", value: `${projects.length}+`, label: "Projects shipped" },
-    { key: "tech", value: String(skills.length), label: "Technologies" },
+    { key: "companies", value: <CountUp value={String(experience.length).padStart(2, "0")} />, label: "Companies" },
+    { key: "projects", value: <CountUp value={`${projects.length}+`} />, label: "Projects shipped" },
+    { key: "tech", value: <CountUp value={String(skills.length)} />, label: "Technologies" },
   ];
 
   return (
