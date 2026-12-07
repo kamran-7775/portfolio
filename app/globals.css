@@ -30,6 +30,9 @@
   --animate-marquee: marquee 28s linear infinite;
   --animate-marquee-rev: marquee 32s linear infinite reverse;
   --animate-spin-slow: spin 18s linear infinite;
+  --animate-drift: drift 14s ease-in-out infinite alternate;
+  --animate-drift-rev: drift 18s ease-in-out infinite alternate-reverse;
+  --animate-word-cycle: word-cycle 12.5s cubic-bezier(0.76, 0, 0.24, 1) infinite;
   --animate-orbit: spin 36s linear infinite;
   --animate-orbit-rev: spin 36s linear infinite reverse;
   --animate-orbit-slow: spin 60s linear infinite reverse;
@@ -39,6 +42,19 @@
   @keyframes marquee {
     from { transform: translateX(0); }
     to { transform: translateX(-50%); }
+  }
+  @keyframes drift {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(18%, 12%) scale(1.15); }
+  }
+  /* 5 words + the first repeated: hold each, then slide up one row */
+  @keyframes word-cycle {
+    0%, 16% { transform: translateY(0); }
+    20%, 36% { transform: translateY(-16.6667%); }
+    40%, 56% { transform: translateY(-33.3333%); }
+    60%, 76% { transform: translateY(-50%); }
+    80%, 96% { transform: translateY(-66.6667%); }
+    100% { transform: translateY(-83.3333%); }
   }
   @keyframes blink {
     to { visibility: hidden; }

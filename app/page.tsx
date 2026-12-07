@@ -16,7 +16,7 @@ export default async function Home() {
     <>
       <Header />
       <main className="mx-auto max-w-[1600px] overflow-x-clip">
-        <Hero now={now} />
+        <Hero />
         <Tape />
         <About now={now} />
         <Services />
